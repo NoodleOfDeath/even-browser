@@ -1,0 +1,27 @@
+{
+  "name": "even-browser",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An accessibility-reader web browser for Even Realities G2 smart glasses.",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "qr": "evenhub qr --http --port 5173",
+    "pack": "npm run build && evenhub pack app.json dist -o even-browser.ehpk"
+  },
+  "dependencies": {
+    "@evenrealities/even_hub_sdk": "^0.0.11"
+  },
+  "devDependencies": {
+    "@evenrealities/evenhub-cli": "^0.1.13",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.6"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NoodleOfDeath/even-browser.git"
+  },
+  "license": "ISC"
+}

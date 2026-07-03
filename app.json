@@ -1,0 +1,8 @@
+{
+  "package_id": "com.noodleofdeath.evenbrowser",
+  "name": "Even Browser",
+  "version": "1.0.0",
+  "description": "Browse the web from your G2 like a screen reader. Web view up top, one-line accessibility ticker below. Scroll to move focus, single-tap to click, double-tap for the menu.",
+  "author": "noodleofdeath",
+  "entrypoint": "index.html"
+}

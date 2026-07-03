@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Even Browser</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0a0e0a;
+        --panel: #101710;
+        --line: #1d2a1d;
+        --green: #79ff9d;
+        --green-dim: #4b7a58;
+        --text: #d7f5df;
+        --muted: #7d9584;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, system-ui, sans-serif;
+        display: flex;
+        flex-direction: column;
+        padding: env(safe-area-inset-top) 12px calc(env(safe-area-inset-bottom) + 12px);
+        gap: 12px;
+      }
+      header { padding-top: 14px; }
+      h1 { font-size: 17px; margin: 0; color: var(--green); letter-spacing: .5px; }
+      .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .status { font-size: 12px; color: var(--muted); }
+      .status b { color: var(--green); font-weight: 600; }
+
+      .addr { display: flex; gap: 8px; }
+      input[type="text"] {
+        flex: 1; min-width: 0;
+        background: var(--panel); border: 1px solid var(--line);
+        color: var(--text); border-radius: 10px; padding: 12px 12px; font-size: 15px;
+      }
+      input:focus { outline: none; border-color: var(--green-dim); }
+      button {
+        background: var(--panel); border: 1px solid var(--line); color: var(--green);
+        border-radius: 10px; padding: 12px 14px; font-size: 14px; font-weight: 600;
+      }
+      button:active { background: #16221a; }
+      .row { display: flex; gap: 8px; flex-wrap: wrap; }
+      .row button { flex: 1; }
+
+      /* The green "glasses mirror" — shows exactly what the G2 renders. */
+      .mirror {
+        background: #04140a; border: 1px solid var(--line); border-radius: 12px;
+        padding: 10px 12px; font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      }
+      .mirror .view {
+        color: var(--green); font-size: 13px; line-height: 1.32; white-space: pre-wrap;
+        word-break: break-word; min-height: 150px;
+      }
+      .mirror .ticker {
+        margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line);
+        color: #b7ffcf; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      details { font-size: 12px; color: var(--muted); }
+      details pre { white-space: pre-wrap; word-break: break-word; max-height: 140px; overflow: auto; }
+      .bmk button { text-align: left; }
+      .hidden { display: none !important; }
+      .log { font-size: 11px; color: var(--muted); max-height: 90px; overflow: auto; font-family: ui-monospace, monospace; }
+      footer { font-size: 11px; color: var(--muted); text-align: center; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Even&nbsp;Browser</h1>
+      <div class="sub">web reader for G2 · scroll = move · tap = click · double-tap = menu</div>
+    </header>
+
+    <div class="status" id="status">Waiting for glasses bridge…</div>
+
+    <form class="addr" id="addrForm" autocomplete="off">
+      <input type="text" id="url" placeholder="Search or type a URL" inputmode="url"
+             autocapitalize="off" autocorrect="off" spellcheck="false" />
+      <button type="submit">Go</button>
+    </form>
+
+    <div class="row">
+      <button type="button" id="back">◂ Back</button>
+      <button type="button" id="reload">↻ Reload</button>
+      <button type="button" id="menuBtn">☰ Menu</button>
+    </div>
+
+    <div class="mirror" aria-label="Glasses display mirror">
+      <div class="view" id="mirrorView">—</div>
+      <div class="ticker" id="mirrorTicker">Even Browser ready</div>
+    </div>
+
+    <div class="bmk">
+      <div class="status" style="margin-bottom:6px;">Quick links</div>
+      <div class="row">
+        <button type="button" data-url="https://en.wikipedia.org/wiki/Special:Random">Wikipedia</button>
+        <button type="button" data-url="https://lite.cnn.com/">CNN Lite</button>
+        <button type="button" data-url="https://text.npr.org/">NPR Text</button>
+      </div>
+    </div>
+
+    <details>
+      <summary>Run JS on this page (phone-side)</summary>
+      <form id="jsForm" class="addr" style="margin-top:8px;">
+        <input type="text" id="jsInput" placeholder="e.g. document.title" spellcheck="false" autocapitalize="off" />
+        <button type="submit">Eval</button>
+      </form>
+      <pre id="jsOut"></pre>
+    </details>
+
+    <details>
+      <summary>Event log</summary>
+      <div class="log" id="log"></div>
+    </details>
+
+    <footer>Runs entirely on your phone. Pages and their scripts execute in a sandboxed frame.</footer>
+
+    <!-- Offscreen frame where fetched pages (and their JS) actually run. -->
+    <iframe id="page" title="page-runtime"
+            sandbox="allow-scripts allow-same-origin allow-forms"
+            style="position:fixed; left:-10000px; top:0; width:1024px; height:2400px; border:0; visibility:hidden;"></iframe>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
